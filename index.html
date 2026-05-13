@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp Group Unban Tool By | NAWAB ZADA</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@500;700&display=swap');
+
+        :root {
+            --primary: #00ff41; 
+            --danger: #ff0041;
+            --bg: #050505;
+            --card-bg: rgba(15, 15, 20, 0.95);
+        }
+
+        body {
+            background: var(--bg);
+            color: white;
+            font-family: 'Rajdhani', sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-image: radial-gradient(circle at 50% 50%, #0a1a0a 0%, #050505 100%);
+            overflow-x: hidden;
+        }
+
+        /* VIP Lock Screen */
+        #lockScreen {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.98);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(15px);
+        }
+
+        .lock-card {
+            background: var(--card-bg);
+            border: 2px solid var(--primary);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 0 30px rgba(0, 255, 65, 0.2);
+            max-width: 350px;
+            width: 90%;
+        }
+
+        .btn-unlock {
+            background: #25D366;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 10px;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            font-family: 'Rajdhani', sans-serif;
+            transition: 0.3s;
+        }
+
+        .btn-unlock:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px #25D366;
+        }
+
+        /* Main Tool UI */
+        .container {
+            width: 90%;
+            max-width: 500px;
+            background: var(--card-bg);
+            border: 2px solid var(--primary);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 0 30px rgba(0, 255, 65, 0.2);
+            text-align: center;
+        }
+
+        .banner {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 24px;
+            color: var(--primary);
+            text-shadow: 0 0 15px var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .dev-name {
+            font-size: 14px;
+            color: #aaa;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            text-align: left;
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        input {
+            width: 100%;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(0,255,65,0.3);
+            padding: 12px;
+            border-radius: 8px;
+            color: white;
+            outline: none;
+            box-sizing: border-box;
+        }
+
+        input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 10px rgba(0, 255, 65, 0.2);
+        }
+
+        .btn-unban {
+            background: var(--primary);
+            color: black;
+            border: none;
+            width: 100%;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: 0.3s;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .btn-unban:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 20px var(--primary);
+        }
+
+        .footer-note {
+            margin-top: 20px;
+            font-size: 11px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="lockScreen">
+        <div class="lock-card">
+            <i class="fas fa-user-shield" style="font-size: 50px; color: var(--primary); margin-bottom: 15px;"></i>
+            <h2 style="font-family: 'Orbitron'; font-size: 18px; color: var(--primary);">ACCESS RESTRICTED</h2>
+            <p style="font-size: 14px; color: #ccc;">Kindly Click The button follow my WhatsApp channel to unlock the Group Unban Tool.</p>
+            <button onclick="unlockTool()" class="btn-unlock">
+                <i class="fab fa-whatsapp"></i> FOLLOW TO UNLOCK
+            </button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="banner">WHATSAPP GROUP UNBAN</div>
+        <div class="dev-name">Developer: NAWAB ZADA HACKER 🦅🙌</div>
+
+        <div class="input-group">
+            <label><i class="fas fa-link"></i> Group Ban Link</label>
+            <input type="text" id="groupLink" placeholder="https://chat.whatsapp.com/...">
+        </div>
+
+        <div class="input-group">
+            <label><i class="fas fa-user-tie"></i> Admin Number</label>
+            <input type="text" id="adminNum" placeholder="+923000000000">
+        </div>
+
+        <div class="input-group">
+            <label><i class="fas fa-users"></i> Group Name</label>
+            <input type="text" id="groupName" placeholder="Enter Banned Group Name">
+        </div>
+
+        <button class="btn-unban" onclick="generateAndSend()">GENERATE HEAVY MAIL</button>
+
+        <div class="footer-note">
+            Wait 8 to 10 hours after sending the mail. <br>
+            © 2026 No Copy|Create By NAWAB ZADA HACKER🦅🙌 
+        </div>
+    </div>
+
+    <script>
+        // Lock System Logic
+        function unlockTool() {
+            window.open('https://whatsapp.com/channel/0029VbB47ttDDmFNztpnZf2m', '_blank');
+            setTimeout(() => {
+                $('#lockScreen').fadeOut(1000);
+            }, 5000);
+        }
+
+        // Unban Logic
+        function generateAndSend() {
+            const link = document.getElementById('groupLink').value;
+            const num = document.getElementById('adminNum').value;
+            const name = document.getElementById('groupName').value;
+
+            if(!link || !num || !name) {
+                alert("Enter Full Required Details!");
+                return;
+            }
+
+            const appeals = [
+                `Dear WhatsApp Support,\n\nI am contacting you regarding the sudden deactivation of our community group "${name}" (Invite Link: ${link}). As the group owner (${num}), I assure you that our discussions are strictly within your community guidelines. We use this platform for legitimate business coordination and educational exchange. I suspect that our group has been targeted by automated spam bots or false mass-reporting. This group holds critical data and communication logs for over 200 members. I request a manual review of our group status immediately. We value the safety of your platform and have always maintained a clean environment. Please restore our group access as soon as possible, as this disruption is causing significant loss to our daily operations. Thank you for your professional assistance.\n\nBest regards,\n${num}`,
+                
+                `Hello WhatsApp Security Team,\n\nI am formally appealing the ban on my WhatsApp group "${name}" (Link: ${link}). My mobile number is ${num}. This group is a private family and community circle where no violations of the Terms of Service have ever occurred. It appears our group was flagged by an automated system error. We do not engage in spam, bulk messaging, or any prohibited activities. Our members rely on this group for emergency coordination and personal updates. The loss of this group is a great inconvenience to everyone involved. I urge your team to conduct a thorough manual investigation and reinstate our group. We are committed to following all WhatsApp policies and request you to resolve this misunderstanding within 8-10 hours. Your swift action will be highly appreciated by our entire community.\n\nSincerely,\nAdmin: ${num}`,
+                
+                `To the WhatsApp Review Board,\n\nI am the administrator (${num}) of the group "${name}" which was recently banned without cause. The group link is ${link}. Our group is dedicated to professional learning and is moderated strictly to prevent any policy violations. I am certain that no prohibited content was shared within our group. This ban seems to be a mistake in your system's detection algorithm. We have many active participants who depend on this channel for important updates. I request you to kindly review our case and lift the ban. We have always respected WhatsApp’s mission to provide a secure messaging experience and will continue to do so. Please restore the group and its contents at your earliest convenience to minimize the impact on our members. Thank you for your time.\n\nRespectfully,\n${num}`,
+
+                `Dear Team WhatsApp,\n\nI am writing to you today to report the wrongful termination of our group "${name}" (Access Link: ${link}). I am the primary administrator registered with number ${num}. This group has been active for a long time without a single report or violation. We use it for academic purposes and to share educational resources among students. The sudden ban has caused a complete halt to our learning process. I believe this is a technical glitch. I have personally supervised every message sent in this group and can confirm 100% compliance with your legal terms. Please do not let a system error affect hundreds of innocent users. I request you to manually check our group activity and restore our access immediately. We look forward to continuing our journey on your platform safely.\n\nTruly,\nOwner: ${num}`,
+
+                `WhatsApp Support Center,\n\nMy group "${name}" (Link: ${link}) has been deactivated, and as the admin (${num}), I am seeking an immediate explanation and restoration. We use this group for social welfare and community service alerts. There is absolutely no evidence of spam or malicious behavior in our logs. It is highly likely that some malicious individuals have misused the "Report" feature against us. I am asking for a fair manual review by a human agent. Our group is essential for the welfare of our local members who receive real-time updates through it. Please reinstate our group within the next few hours so we can continue our essential services. We are ready to provide any further documentation to prove our legitimacy. Thank you for your cooperation in this urgent matter.\n\nRegards,\n${num}`,
+
+                `Hi WhatsApp Support,\n\nI am reaching out regarding the ban on my group "${name}" (Link: ${link}). I am the admin (${num}) and I am deeply concerned. This group is a closed circle for professional developers to discuss coding and technical projects. We have never violated any of your policies. It seems our group was mistakenly identified as a violator by your automated security filters. This disruption is affecting our project deadlines and coordination. I request you to look into this specific case and unban our group. We have high respect for your platform's integrity and ensure that all members follow the rules. Please restore our communication channel so we can proceed with our professional work. We are waiting for your positive response.\n\nKind Regards,\nAdmin: ${num}`
+            ];
+
+            const randomAppeal = appeals[Math.floor(Math.random() * appeals.length)];
+            
+            const subject = encodeURIComponent(`Appeal for Unban: WhatsApp Group "${name}"`);
+            const body = encodeURIComponent(randomAppeal);
+            const gmailUrl = `mailto:support@support.whatsapp.com?subject=${subject}&body=${body}`;
+
+            window.location.href = gmailUrl;
+        }
+    </script>
+</body>
+  </html>
+  
